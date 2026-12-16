@@ -1,6 +1,7 @@
 # The Fundamental-Surplus Bound with Stochastic Productivity: When It Holds State by State and When It Fails
 
 Tohid Atashbar. Version 1.0, 16 December 2026. Not yet peer reviewed.
+DOI: https://doi.org/10.5281/zenodo.25306373 (all versions). Version 1.0: https://doi.org/10.5281/zenodo.25306374
 
 ## What this is
 
