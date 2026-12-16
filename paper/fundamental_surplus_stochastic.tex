@@ -1,0 +1,956 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+% Latin Modern is used when it is installed; the paper also builds without it.
+\IfFileExists{lmodern.sty}{\usepackage{lmodern}}{}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{assumption}{Assumption}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+
+\emergencystretch=2em
+\allowdisplaybreaks[1]
+
+\hypersetup{pdfauthor={Tohid Atashbar},
+  pdftitle={The fundamental-surplus bound with stochastic productivity: when it holds state by state and when it fails}}
+
+\title{The fundamental-surplus bound with stochastic productivity:\\ when it holds state by state and when it fails}
+\author{Tohid Atashbar\thanks{The views expressed in this paper are those of the author and do not necessarily
+represent the views of the IMF, its Executive Board, or IMF management.}}
+\date{Version 1.0, 16 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Across steady states of the Diamond--Mortensen--Pissarides model, the elasticity of market tightness
+with respect to productivity is at most the inverse matching elasticity times the inverse of the fundamental
+surplus fraction (Ljungqvist and Sargent, 2017). We ask whether this bound holds state by state when productivity
+is a Markov process. With Nash bargaining in every period it does under two sufficient conditions: the wage
+feedback through the worker's outside option must not fall as the value of a new match rises, and the growth
+factor of the fundamental surplus must be stochastically non-increasing in its level. The bound then also caps the
+standard deviation of log tightness. Simple examples that violate either condition violate the bound. For
+autoregressions that carry productivity below home production, the bound holds above home production when a new
+match is worth at least zero there; otherwise it can fail, and in a Gaussian example it fails at states with
+positive vacancy creation. For the log-autoregression we prove a sharp replacement: measured from its value at
+zero productivity, the value of a new match has elasticity at most the persistence of the process.
+\end{abstract}
+
+\noindent\textbf{Keywords:} search and matching; unemployment volatility; fundamental surplus; stochastic
+productivity; market tightness.
+
+\noindent\textbf{JEL codes:} E24, E32, J64.
+
+\section{Introduction}
+
+Shimer (2005) showed that the textbook Diamond--Mortensen--Pissarides (DMP) model, calibrated in the usual way,
+produces fluctuations in market tightness and unemployment that are far smaller than in the data. Many remedies
+have been proposed: a high value of non-market activity together with low worker bargaining power (Hagedorn and
+Manovskii, 2008), rigid or alternating-offer wages, credit frictions, fixed matching costs. Ljungqvist and Sargent
+(2017, 2021) argue that these remedies share one channel. Across steady states, the elasticity of market tightness
+$\theta$ with respect to productivity $y$ factors as
+\begin{equation}\label{eq:ls}
+\varepsilon_{\theta,y}=\Upsilon\,\frac{y}{y-z},
+\end{equation}
+where $z$ is the value of home production, $y-z$ is the fundamental surplus, and the factor $\Upsilon$ is bounded
+above by a constant that depends on the matching technology (for Cobb--Douglas matching with elasticity $\alpha$
+with respect to unemployment it is at most $1/\alpha$). A large response of tightness then requires a small
+fundamental surplus fraction $(y-z)/y$. The same decomposition appears in continuous time in Hornstein, Krusell
+and Violante (2005), and Mortensen and Nagyp\'al (2007) relate the elasticity in a model with stochastic
+productivity to its steady-state counterpart.
+
+The formula \eqref{eq:ls} compares steady states. In the models that are actually solved and simulated,
+productivity follows a Markov process, and global solutions show that the dynamics can be strongly nonlinear
+(Petrosky-Nadeau and Zhang, 2017; Petrosky-Nadeau, Zhang and Kuehn, 2018). Under uncertainty the value of a new
+match depends on the whole distribution of future productivity, and nothing in the steady-state argument says that
+the elasticity of tightness in a given state is still bounded by $(1/\eta)\,y/(y-z)$, with $\eta$ the matching
+elasticity at the current tightness. This paper asks when this \emph{state-by-state} bound holds.
+
+\paragraph{Results.} We work in the discrete-time model of Ljungqvist and Sargent with Nash bargaining in every
+period, exogenous separation and free entry. The equilibrium is described by one function, the expected value $V$
+of a new match, which solves a fixed-point equation (Section~\ref{sec:model}). The bound says that, in each
+state with positive tightness, $V$ rises at most proportionally with the fundamental surplus $x=y-z$; it follows
+from, and on intervals of states with positive tightness is equivalent to, the statement that $V(x)/x$ is
+non-increasing.
+
+\emph{When the bound holds} (Section~\ref{sec:bound}). Theorem~\ref{thm:bound} proves the bound in every state
+under two conditions. The first is a wage condition, $\phi f(\theta)/\eta(\theta)\le 1-s$ for all tightness levels
+up to that of the steady state at the highest productivity, where $\phi$ is the worker's bargaining weight, $f$ the
+job-finding probability and $s$ the separation probability. It says that the part of the wage that rewards the
+worker's outside option, $\phi c\theta$, does not rise so fast that it outweighs the continuation value of the
+match. The second is a condition on the process: the growth factor of the fundamental surplus, $x'/x$, is
+stochastically non-increasing in $x$ (together with stochastic monotonicity of the process). It holds for permanent shocks, for every linear autoregression that keeps $y$
+above $z$ and for log-autoregressions in the surplus with bounded shocks. Under the two conditions the bound holds
+as an arc inequality between any two states, as an elasticity in every state, and as a bound on the standard
+deviation of $\ln\theta$ under the stationary distribution. The proof is short: the operator that defines $V$
+maps the set of functions with $V(x)/x$ non-increasing into itself.
+
+\emph{The conditions matter} (Section~\ref{sec:necessity}). The bound is attained at zero bargaining power
+(Proposition~\ref{prop:attained}). A deterministic process whose growth factor rises with the level violates it in
+every state (Proposition~\ref{prop:K}). A three-state chain that satisfies the condition on the process but
+violates the wage condition makes tightness rise 37 percent more than the bound allows, with all probabilities
+interior and positive match values (Proposition~\ref{prop:M}). With two states no wage condition is needed
+(Proposition~\ref{prop:two}).
+
+\emph{When productivity can fall below home production} (Section~\ref{sec:gauss}). The usual
+autoregressions for productivity, in levels or in logs, violate the condition on the process near $y=z$, and with
+Gaussian shocks they carry productivity below $z$, where a continuing match loses output. For these processes we
+use a different invariant set, concave functions (Theorem~\ref{thm:concave}). Under a matching function with
+$f/\eta$ non-decreasing and a wage condition at all tightness levels, the value of a new match is concave and
+non-decreasing in productivity. Then the bound holds above $z$ if the value of a new match at $y=z$ is
+non-negative. If that value is negative, $V(x)/x$ rises just above the zero of $V$; with $q_0=\infty$ this is a
+failure of the bound, and with a finite $q_0$ the rise can lie where no vacancies are posted. Two primitive
+conditions bracket the sign of $V$ at $z$; neither involves bargaining power, vacancy costs or the matching
+function. Proposition~\ref{prop:gauss} gives a
+Gaussian log-autoregression with telephone-line matching, job-finding and job-filling probabilities at most one and
+a wage condition that holds everywhere, in which the elasticity of tightness exceeds $(1/\eta)\,y/(y-z)$ on an
+interval of states with positive vacancy creation. In that example home production exceeds mean productivity;
+computations show that the failure also occurs with home production below mean productivity, in a
+weekly process with high persistence and low vacancy costs.
+
+\emph{A sharp replacement} (Section~\ref{sec:sharp}). For the log-autoregression $\ln y'=\rho\ln y+\varepsilon$
+the right anchor is not $y=z$ but $y=0$. Let $v_0\le0$ be the value of a new match at zero productivity. Theorem~\ref{thm:sharp}
+proves $V(\lambda y)-v_0\le\lambda^\rho\,[V(y)-v_0]$ for all $y>0$ and $\lambda\ge1$, for every shock
+distribution with a finite exponential moment, under the same conditions on matching and wages as above. The
+exponent $\rho$ cannot be lowered. The elasticity of tightness is then at most $(\rho/\eta)(V-v_0)/V$ in every
+state with positive entry, a bound that holds where the fundamental-surplus bound fails and that is smaller than
+it at high productivity.
+
+\paragraph{What the results mean.} Where the two conditions hold, the steady-state diagnosis of Ljungqvist and
+Sargent carries over to the stochastic model without loss: no feature of the dynamics lifts the elasticity of
+tightness above $(1/\eta)\,y/(y-z)$ in any state. A volatility ratio of $\operatorname{sd}(\ln\theta)/\operatorname{sd}(\ln y)$
+of 20 with $\eta=0.5$ then requires a fundamental surplus of at most about 10 percent of productivity in the
+lowest state of the stationary distribution (Theorem~\ref{thm:bound}(3)). This is a necessary condition only: the
+bound is an upper bound, and it is far from attained in calibrated examples with positive bargaining power. Where
+the conditions fail, the bound can fail too, but the failures we find have specific sources: a wage feedback that
+falls with the value of a match, a surplus that grows faster in good states than in bad ones, or a value of a new
+match that is negative at $y=z$ because matches continue to produce at a loss in bad states. The last source
+depends on the exogenous separation of the model: matches are not dissolved when their value is negative.
+
+\paragraph{Related work.} The steady-state formula and its interpretation are due to Ljungqvist and Sargent
+(2017), who show how alternative wage rules, credit frictions and matching costs act through the fundamental
+surplus; Ljungqvist and Sargent (2021) apply the same lens to the alternating-offer models of Christiano,
+Eichenbaum and Trabandt (2021); Ryan (2023, Proposition~2) shows that across steady states the
+factorization \eqref{eq:ls} and the bound $\Upsilon<1/\eta$ hold for a general constant-returns matching
+technology and any bargaining weight; Petrosky-Nadeau and Wasmer (2013, 2017) study how financial and goods-market
+frictions amplify labor-market volatility; Wang (2023) argues that the elasticity of the fundamental surplus
+rather than its level matters when home production moves with productivity; Mitra, Seo and Xu (2024) show that
+time-varying discount rates are equivalent to a time-varying value of leisure. These analyses compare steady states or
+solve the model numerically. Mortensen and Nagyp\'al (2007) study the stochastic model in continuous time and
+compare its elasticity with the steady-state one; Hornstein, Krusell and Violante (2005) solve a two-state version.
+The
+proof of Theorem~\ref{thm:bound} uses the standard fact that the fixed point of a contraction lies in every closed
+set that the contraction maps into itself (Stokey, Lucas and Prescott, 1989, Section~3.2); the main step is a
+coupling argument showing that the job-creation operator preserves functions $V$ with $V(x)/x$ non-increasing.
+
+\section{Model}\label{sec:model}
+
+Time is discrete. The discount factor is $\beta\in(0,1)$, a match separates at the end of a period with
+probability $s\in(0,1)$, a vacancy costs $c>0$ per period, the worker's bargaining weight is $\phi\in[0,1)$ and the
+flow value of home production is $z$. We write $m=1-s$ and $a=1-\phi$.
+
+\paragraph{Matching.} The matching function has constant returns and is non-decreasing in vacancies. The
+vacancy-filling probability $q(\theta)$ is continuous and strictly decreasing in tightness $\theta=v/u$, with
+$q_0=\lim_{\theta\to0}q(\theta)\in(0,\infty]$ and $q(\theta)\to0$ as $\theta\to\infty$. The job-finding probability
+$f(\theta)=\theta q(\theta)$ is non-decreasing, with $f(\theta)\to0$ as $\theta\to0$ (no matches without vacancies).
+The results that use $\eta$ assume in addition that $q$ is continuously differentiable on $(0,\infty)$; there, $\eta(\theta)=-\theta q'(\theta)/q(\theta)$
+is the elasticity of matches with respect to unemployment, and we assume $\eta\in(0,1)$. Two examples are used
+below: Cobb--Douglas matching, $q(\theta)=A\theta^{-\alpha}$ with $q_0=\infty$ and $\eta=\alpha$, and the
+telephone-line form $q(\theta)=1/(A+B\theta)$ with $A,B>0$, for which $q_0=1/A$,
+$\eta(\theta)=B\theta/(A+B\theta)$ and $f/\eta=1/B$; with $A,B\ge1$ both $q$ and $f$ are probabilities.
+
+\paragraph{Values and wages.} Productivity is $y=z+x$, where $x$ is the fundamental surplus. A filled job is worth
+$J_t=y_t-w_t+\beta m\E_tJ_{t+1}$. A vacancy posted in period $t$ is filled with probability $q(\theta_t)$ and
+produces from $t+1$. Free entry requires $c\ge q(\theta_t)\,\beta\E_tJ_{t+1}$, with equality whenever
+$\theta_t>0$. The worker's values are $W_t=w_t+\beta\E_t[mW_{t+1}+sU_{t+1}]$ and
+$U_t=z+\beta\E_t[f(\theta_t)W_{t+1}+(1-f(\theta_t))U_{t+1}]$. Nash bargaining in every period,
+$(1-\phi)(W_t-U_t)=\phi J_t$ in every state, gives, after substituting the next-period sharing rule into
+$W_t-U_t=w_t-z+\beta(m-f(\theta_t))\E_t(W-U)_{t+1}$,
+\[
+w_t=z+\phi x_t+\phi f(\theta_t)\,\beta\E_tJ_{t+1}=z+\phi\,(x_t+c\,\theta_t),
+\]
+where the last step uses free entry when $\theta_t>0$ and $f(0)=0$ otherwise. Separation is exogenous: matches
+continue when $J_t<0$, as in the model of Ljungqvist and Sargent. This matters only in Section~\ref{sec:gauss},
+where productivity can fall below $z$.
+
+\paragraph{Reduction to one function.} Let $v_t=\beta\E_tJ_{t+1}$ be the expected value of a new match. Define
+$\Theta(v)=0$ for $v\le c/q_0$ and $\Theta(v)=q^{-1}(c/v)$ for $v>c/q_0$, so that free entry is $\theta_t=\Theta(v_t)$.
+Substituting the wage,
+\[
+J_t=a\,x_t+G(v_t),\qquad G(v)=m\,v-\phi c\,\Theta(v).
+\]
+We call $G$ the \emph{wage feedback}: it is the continuation value of the match less the part of the wage that
+rewards the worker's outside option. When productivity is Markov with kernel $P$, a (Markov) equilibrium is a
+function $V$ with
+\begin{equation}\label{eq:T}
+V(x)=(TV)(x):=\beta\int\big[a\,x'+G\big(V(x')\big)\big]\,P(x,dx'),
+\end{equation}
+in a class of functions specified with each result (bounded in Section~\ref{sec:bound}, of at most linear growth
+in Section~\ref{sec:gauss}), and tightness is $\theta(x)=\Theta(V(x))$. Where $q$ is differentiable,
+$\ln v=\ln c-\ln q(\theta)$ gives
+\begin{equation}\label{eq:dTheta}
+\frac{d\ln\Theta(v)}{d\ln v}=\frac{1}{\eta(\Theta(v))},\qquad c\,\Theta'(v)=\frac{f(\Theta(v))}{\eta(\Theta(v))}\quad(v>c/q_0).
+\end{equation}
+Hence, in a state with $\theta>0$ where $V$ is differentiable,
+\[
+\varepsilon_{\theta,y}=\frac{1}{\eta(\theta)}\,\varepsilon_{V,x}\,\frac{y}{y-z},
+\qquad \varepsilon_{V,x}=\frac{x\,V'(x)}{V(x)}.
+\]
+The factor $\Upsilon$ of \eqref{eq:ls} is $\varepsilon_{V,x}/\eta$, and the \emph{fundamental-surplus bound}
+$\varepsilon_{\theta,y}\le(1/\eta)\,y/(y-z)$ is the statement $\varepsilon_{V,x}\le1$: the value of a new match rises at
+most proportionally with the fundamental surplus.
+
+\paragraph{The steady-state benchmark.} With permanent productivity, $V$ solves $V-\beta G(V)=\beta a x$. By
+Lemma~\ref{lem:G} below, $H(V)=V-\beta G(V)$ is increasing and $H(V)/V$ is non-decreasing for $V>0$. Hence the
+steady-state value $V_{ss}(x)=H^{-1}(\beta a x)$ satisfies $V_{ss}(x)/x=\beta a\,V_{ss}/H(V_{ss})$, which is
+non-increasing in $x$: across steady states the bound holds for every matching function and every bargaining
+weight, as Ryan (2023, Proposition~2) shows. This is the bound on $\Upsilon$ in the present notation. The question is what survives when productivity
+is stochastic.
+
+\section{When the bound holds state by state}\label{sec:bound}
+
+In this section the surplus lives on a set $X\subseteq(0,\bar x]$ with $\bar x<\infty$ and moves according to a
+Markov kernel $P$ on $X$; equilibria are bounded measurable functions on $X$.
+
+\subsection{Assumptions}
+
+Let $\tilde G(v)=\sup_{u\le v}G(u)$ and let $\hat V$ be the unique solution of $v=\beta[a\bar x+\tilde G(v)]$
+(it exists and is unique by Lemma~\ref{lem:G}(c) below). When $G$ is non-decreasing on $[0,\hat V]$, $\hat V$ is
+the steady-state value of a new match at the highest surplus $\bar x$.
+
+\begin{assumption}[M, wage condition]\label{ass:M}
+$G$ is non-decreasing on $[0,\hat V]$. When $q$ is differentiable this reads, by \eqref{eq:dTheta},
+\[
+\phi\,\frac{f(\theta)}{\eta(\theta)}\le 1-s\qquad\text{for }0<\theta\le\hat\theta:=\Theta(\hat V).
+\]
+\end{assumption}
+
+Under the Hosios condition $\phi=\eta$ the wage condition says that the job-finding probability stays below
+$1-s$ up to the tightness of the best steady state. Under Cobb--Douglas matching $f/\eta=A\theta^{1-\alpha}/\alpha$
+rises with $\theta$, so the condition is a cap on tightness in the best state; it holds for short enough periods.
+For the telephone-line form it reads $\phi\le B(1-s)$ at all $\theta$.
+
+\begin{assumption}[K, condition on the process]\label{ass:K}
+(K1) If $x_1\le x_2$, then $P(x_1,\cdot)$ is first-order stochastically dominated by $P(x_2,\cdot)$. (K2) For
+$x_1\le x_2$ in $X$ there is a pair of random variables $(X_1',X_2')$ with laws $P(x_1,\cdot)$ and $P(x_2,\cdot)$
+such that $X_2'\le(x_2/x_1)\,X_1'$ almost surely.
+\end{assumption}
+
+K2 says that a proportionally larger surplus today cannot produce a more than proportionally larger surplus
+tomorrow: the growth factor $x'/x$ is stochastically non-increasing in $x$. Examples:
+\begin{itemize}
+\item Permanent productivity, $P(x,\cdot)=\delta_x$, the case of comparative steady states.
+\item A linear autoregression in the surplus, $x'=\rho x+\xi$ with $\rho\in[0,1]$ and $\xi\ge0$: with the same
+$\xi$ in both states, $\rho x_2+\xi\le\lambda(\rho x_1+\xi)$ for $\lambda=x_2/x_1\ge1$. On an invariant interval
+$[x_{\min},\bar x]$ with $x_{\min}>0$, invariance at $x_{\min}$ forces $\xi\ge(1-\rho)x_{\min}>0$, so every linear
+autoregression in productivity that keeps $y$ above $z$ satisfies K.
+\item A log-autoregression in the surplus, $\ln x'=(1-\rho)\bar m+\rho\ln x+\varepsilon$ with $\rho\in[0,1]$ and
+$\varepsilon$ bounded: with a common $\varepsilon$, $X_2'=\lambda^\rho X_1'\le\lambda X_1'$.
+\end{itemize}
+K is a condition on the surplus, not on productivity. The common log-autoregression in productivity,
+$\ln y'=\rho\ln y+\varepsilon$, violates K2 near $z$: with a common shock the elasticity of next period's surplus
+with respect to today's is $\rho\,(1-z/y)\,y'/(y'-z)$, which exceeds one when $y'$ is close to $z$. Section~\ref{sec:gauss}
+treats such processes.
+
+\subsection{Three lemmas}
+
+Call $h\ge0$ on a set $S\subseteq(0,\infty)$ \emph{star-shaped} if it is non-decreasing and $h(b)/b\le h(a)/a$
+whenever $a\le b$ in $S$.
+
+\begin{lemma}\label{lem:G}
+For every matching function as above: (a) $\Theta(v)/v$ is non-decreasing on $(0,\infty)$, so $G(0)=0$ and
+$G(v)/v$ is non-increasing on $(0,\infty)$; (b) $G(v_2)-G(v_1)\le m(v_2-v_1)$ for all $v_1\le v_2$, and
+$G(v)=mv$ for $v\le c/q_0$; (c) $v\mapsto v-\beta\tilde G(v)$ is continuous and strictly increasing with slope at
+least $1-\beta m$, so $\hat V$ is well defined, and $\hat V>0$; (d) under Assumption~\ref{ass:M},
+$0\le G(v_2)-G(v_1)\le m(v_2-v_1)$ for $0\le v_1\le v_2\le\hat V$, $G$ is star-shaped on $(0,\hat V]$, and $\hat V$
+is the steady-state value at $\bar x$.
+\end{lemma}
+
+\begin{proof}
+(a) For $v\le c/q_0$, $\Theta(v)=0$. For $v>c/q_0$, $\theta=\Theta(v)$ solves $v=c/q(\theta)$, so
+$\Theta(v)/v=\theta q(\theta)/c=f(\Theta(v))/c$, which is non-decreasing because $\Theta$ and $f$ are. Then
+$G(v)/v=m-\phi c\,\Theta(v)/v$ is non-increasing. (b) $mv-G(v)=\phi c\,\Theta(v)$ is non-decreasing. (c) By (b),
+$\tilde G$ is non-decreasing and $\tilde G(v_2)-\tilde G(v_1)\le m(v_2-v_1)$, and $\beta m<1$. At $v=0$,
+$v-\beta\tilde G(v)-\beta a\bar x=-\beta a\bar x<0$ because $\tilde G(0)=\sup_{u\le0}mu=0$. (d) Monotonicity is
+the assumption, the upper bound is (b), and $G\ge G(0)=0$ on $[0,\hat V]$; with (a), $G$ is star-shaped. Since
+$G(u)=mu<0$ for $u<0$, $\tilde G=G$ on $[0,\hat V]$, so $\hat V=\beta[a\bar x+G(\hat V)]$.
+\end{proof}
+
+\begin{lemma}\label{lem:scale}
+If $h$ is star-shaped on $S$, $u,w\in S$, $\lambda\ge1$ and $u\le\lambda w$, then $h(u)\le\lambda h(w)$.
+\end{lemma}
+
+\begin{proof}
+If $u\le w$, $h(u)\le h(w)\le\lambda h(w)$. If $u>w$, $h(u)\le (u/w)h(w)\le\lambda h(w)$.
+\end{proof}
+
+\begin{lemma}\label{lem:kernel}
+Under Assumption~\ref{ass:K}, if $h$ is bounded, measurable and star-shaped on $X$, so is
+$Ph(x)=\int h(x')P(x,dx')$.
+\end{lemma}
+
+\begin{proof}
+$Ph\ge0$, and $Ph$ is non-decreasing by K1. For $x_1\le x_2$ let $\lambda=x_2/x_1$ and take the pair of K2.
+Lemma~\ref{lem:scale} gives $h(X_2')\le\lambda h(X_1')$ almost surely; taking expectations,
+$Ph(x_2)\le\lambda Ph(x_1)$, that is $Ph(x_2)/x_2\le Ph(x_1)/x_1$.
+\end{proof}
+
+\subsection{Existence and the bound}
+
+\begin{theorem}\label{thm:exist}
+Under Assumption~\ref{ass:M} there is exactly one bounded equilibrium $V^*$. It takes values in $[0,\hat V]$, and $T$
+is a contraction with modulus $\beta m$ on the measurable maps $X\to[0,\hat V]$. The match value $J^*=ax+G(V^*)$ is
+positive. Under Assumption~\ref{ass:M} and K1, $V^*$ and $\theta^*=\Theta(V^*)$ are non-decreasing in $x$.
+\end{theorem}
+
+\begin{proof}
+For $V:X\to[0,\hat V]$ the integrand in \eqref{eq:T} lies between $ax'>0$ and $a\bar x+G(\hat V)$ by
+Lemma~\ref{lem:G}(d), so $0\le TV\le\hat V$. By Lemma~\ref{lem:G}(d), $|G(v_1)-G(v_2)|\le m|v_1-v_2|$ on
+$[0,\hat V]$, so $T$ is a $\beta m$-contraction in the supremum norm on this complete set and has exactly one fixed
+point there. Every bounded equilibrium lies in this set. Let $S=\sup V$. Since $G\le\tilde G$ and $\tilde G$ is
+non-decreasing, $S\le\beta[a\bar x+\tilde G(S)]$, which by Lemma~\ref{lem:G}(c) gives $S\le\hat V$. Let
+$\underline m=\inf V$ and suppose $\underline m<0$. For $\underline m\le v\le\hat V$, $G(v)\ge m\underline m$
+($G(v)=mv$ for $v<0$, $G\ge0$ on $[0,\hat V]$), so $\inf TV\ge\beta m\underline m>\underline m$, a contradiction.
+Positivity of $J^*$ follows from $G\ge0$ on $[0,\hat V]$. Under K1 and Assumption~\ref{ass:M} the
+non-decreasing maps into $[0,\hat V]$ form a closed set that $T$ maps into itself, because
+$x'\mapsto ax'+G(V(x'))$ is then non-decreasing; so $V^*$ is non-decreasing, and so is $\Theta(V^*)$.
+\end{proof}
+
+\begin{theorem}[the state-by-state bound]\label{thm:bound}
+Under Assumptions~\ref{ass:M} and~\ref{ass:K}, for all $x_1\le x_2$ in $X$,
+\[
+\frac{V^*(x_2)}{x_2}\le\frac{V^*(x_1)}{x_1},\qquad\text{that is}\qquad
+\frac{V^*(y_2)}{V^*(y_1)}\le\frac{y_2-z}{y_1-z}\ \text{ when }V^*(y_1)>0.
+\]
+Consequently, if $q$ is continuously differentiable:
+\begin{enumerate}
+\item (Arc bound.) If $\theta^*(y_1)>0$ and $y_1\le y_2$, then
+$\ln\theta^*(y_2)-\ln\theta^*(y_1)\le L_{12}\,\ln\frac{y_2-z}{y_1-z}$, where $L_{12}$ is the largest value of
+$1/\eta$ on $[\theta^*(y_1),\theta^*(y_2)]$. Under Cobb--Douglas matching,
+$\theta^*(y_2)/\theta^*(y_1)\le\big((y_2-z)/(y_1-z)\big)^{1/\alpha}$.
+\item (Elasticity.) Wherever $V^*$ is differentiable and $\theta^*>0$,
+$\varepsilon_{\theta,y}\le\frac{1}{\eta(\theta^*(y))}\,\frac{y}{y-z}$ and
+$\varepsilon_{f,y}\le\frac{1-\eta(\theta^*(y))}{\eta(\theta^*(y))}\,\frac{y}{y-z}$.
+\item (Volatility.) Let $\pi$ be a stationary distribution with $\theta^*>0$ on its support, and let $L$ be the
+supremum of $1/\eta$ over the smallest interval containing the values of $\theta^*$ on that support. Then, under
+$\pi$, $\operatorname{sd}(\ln\theta)\le L\cdot\operatorname{sd}(\ln(y-z))$, and the same factor bounds the
+root-mean-square of $k$-period changes of $\ln\theta$ by that of $\ln(y-z)$. If $z\ge0$ and $y_{\min}>z$ is the
+lowest productivity in the support, $\operatorname{sd}(\ln\theta)\le L\,\frac{y_{\min}}{y_{\min}-z}\,\operatorname{sd}(\ln y)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let $D$ be the set of measurable $V:X\to[0,\hat V]$ that are star-shaped on $X$ (with $V=0$ allowed). $D$ is closed
+under uniform limits, since it is defined by weak inequalities at each point, and contains $V=0$. Take $V\in D$ and
+put $h(x')=ax'+G(V(x'))$. Then $h\ge0$ and $h$ is non-decreasing (Lemma~\ref{lem:G}(d)). For $x_1\le x_2$ with
+$\lambda=x_2/x_1$, star shape of $V$ gives $V(x_1)\le V(x_2)\le\lambda V(x_1)$. If $V(x_1)=0$, then $V(x_2)=0$ and
+$G(V(x_2))=0=\lambda G(V(x_1))$. Otherwise Lemma~\ref{lem:scale}, applied to $G$ on $(0,\hat V]$, gives
+$G(V(x_2))\le\lambda G(V(x_1))$, so $h(x_2)\le\lambda a x_1+\lambda G(V(x_1))=\lambda h(x_1)$. Thus $h$ is
+star-shaped, Lemma~\ref{lem:kernel} makes $Ph$ star-shaped, and $TV=\beta Ph\in D$. The iterates $T^n0$ stay in $D$
+and converge uniformly to $V^*$ (Theorem~\ref{thm:exist}), so $V^*\in D$.
+
+(1) $V^*(y_2)\ge V^*(y_1)>c/q_0$, and by \eqref{eq:dTheta},
+$\ln\theta^*(y_2)-\ln\theta^*(y_1)=\int_{\ln V^*(y_1)}^{\ln V^*(y_2)}\frac{dt}{\eta(\Theta(e^t))}\le L_{12}\ln\frac{V^*(y_2)}{V^*(y_1)}\le L_{12}\ln\frac{x_2}{x_1}$.
+(2) Star shape gives $xV^{*\prime}(x)\le V^*(x)$, so $\varepsilon_{V,x}\le1$; use $\varepsilon_{\theta,y}=\varepsilon_{V,x}\,(y/x)/\eta$
+and $d\ln f/d\ln\theta=1-\eta$. (3) By (1) and monotonicity, $|\ln\theta^*(x)-\ln\theta^*(\tilde x)|\le L|\ln x-\ln\tilde x|$
+on the support. For an independent copy $\tilde X$ of $X\sim\pi$ and $g=\ln\theta^*$,
+$\operatorname{Var}g(X)=\frac12\E[(g(X)-g(\tilde X))^2]\le L^2\operatorname{Var}(\ln X)$. Applying the Lipschitz
+bound to the pair $(x_t,x_{t+k})$ gives the bound on changes. Finally, $d\ln(y-z)/d\ln y=y/(y-z)$ is decreasing in
+$y$ when $z\ge0$, so $\ln(y-z)$ is Lipschitz in $\ln y$ on $[y_{\min},\infty)$ with constant $y_{\min}/(y_{\min}-z)$.
+\end{proof}
+
+\begin{remark}[what the proof uses]\label{rem:uses}
+Only two properties of the wage enter: the match value is $J=ax+G(v)$, linear in the surplus, and $G$ is
+non-negative, star-shaped and has slope at most $m$ on the relevant range. A rigid wage $\bar w$ fits with
+$x=y-\bar w$, the factor $a$ replaced by one and $G(v)=mv$, and so does any wage $z+\phi x+\Psi(\theta)$ with
+$\Psi(0)=0$, $\Psi\ge0$ non-decreasing,
+$\Psi(\Theta(v))/v$ non-decreasing and the analogue of Assumption~\ref{ass:M}. The argument relies on Nash
+bargaining in every state with the value of unemployment as threat point: then the forward-looking part of the
+worker's outside option cancels from the wage, which is $z+\phi(x+c\theta)$ whatever the process. Wage rules
+whose flow outside option is an annuity of the value of unemployment do not have this property under uncertainty.
+\end{remark}
+
+\paragraph{How large must the fundamental surplus be?} Part~(3) turns the bound into a necessary condition on the
+surplus. Under Cobb--Douglas matching $L=1/\alpha$. Suppose that a model is to produce
+$\operatorname{sd}(\ln\theta)/\operatorname{sd}(\ln y)\ge R$. Then $(1/\alpha)\,y_{\min}/(y_{\min}-z)\ge R$, that is,
+the fundamental surplus fraction in the lowest state must satisfy $(y_{\min}-z)/y_{\min}\le1/(\alpha R)$: at most
+10 percent of productivity for $\alpha=0.5$ and $R=20$, and at most 6.9 percent for $\alpha=0.72$. This is a
+ceiling, not a prediction: the bound is attained at zero bargaining power (Proposition~\ref{prop:attained}), it is
+typically far from attained with positive bargaining power, and it uses the lowest state, where the fraction is
+smallest. It also concerns the unfiltered standard deviation of
+log tightness, not the standard deviation of filtered data.
+
+\section{The conditions cannot simply be dropped}\label{sec:necessity}
+
+The programs described in Section~\ref{sec:programs} check the statements of this section in 40-digit arithmetic
+and Theorems~\ref{thm:exist} and~\ref{thm:bound} on 4{,}000 random chains that satisfy the assumptions; the largest
+violation of $V^*(x_2)/x_2\le V^*(x_1)/x_1$ found there is $4\times10^{-16}$ in relative terms, a rounding error.
+
+\begin{proposition}[the bound is attained]\label{prop:attained}
+Let $\phi=0$ and let matching be Cobb--Douglas. If productivity is permanent, or if the surplus follows
+$x'=x\varepsilon'$ with $\varepsilon$ i.i.d., positive and $\beta m\E\varepsilon<1$, then
+$V^*(x)=\beta\E\varepsilon\,x/(1-\beta m\E\varepsilon)$ (with $\E\varepsilon=1$ in the permanent case) and
+$\varepsilon_{\theta,y}=(1/\alpha)\,y/(y-z)$ exactly.
+\end{proposition}
+
+\begin{proof}
+With $\phi=0$, $G(v)=mv$, and iterating \eqref{eq:T} gives
+$V^*(x)=\sum_{k\ge1}\beta^km^{k-1}\E[x_k\mid x_0=x]=\sum_{k\ge1}\beta^km^{k-1}(\E\varepsilon)^kx$, which is linear
+in $x$; so $\varepsilon_{V,x}=1$ and $\varepsilon_{\theta,y}=\varepsilon_{V,x}\,(y/x)/\alpha$.
+\end{proof}
+
+The multiplicative process has unbounded support and lies outside the setting of Theorem~\ref{thm:bound} (there
+$V^*$ is the unique equilibrium with $\sup V/x<\infty$: in the norm $\sup|V|/x$ the operator is a contraction with
+modulus $\beta m\E\varepsilon$), but it
+shows that the factor $y/(y-z)$ cannot be lowered even with genuine uncertainty (K2 holds with equality), and the
+permanent case shows that $1/\eta$ cannot be lowered uniformly in bargaining power.
+
+\begin{proposition}[K cannot be dropped]\label{prop:K}
+Let $X=(0,1]$, $x'=x^2$ (deterministic, so K1 holds) and $\phi=0$ (so Assumption~\ref{ass:M} holds). Then
+$V^*(x)/x$ is strictly increasing on $(0,1]$, so $\varepsilon_{V,x}>1$ at every $x\in(0,1)$ and the bound fails in
+every state with positive tightness.
+\end{proposition}
+
+\begin{proof}
+$V^*(x)=\sum_{k\ge1}\beta^km^{k-1}x^{2^k}$, so $V^*(x)/x=\sum_{k\ge1}\beta^km^{k-1}x^{2^k-1}$ is a sum of strictly
+increasing terms. K2 fails because $x_2^2\le(x_2/x_1)x_1^2$ would require $x_2\le x_1$.
+\end{proof}
+
+With $\beta=0.95$ and $s=0.1$, $V^*/x$ equals 0.307, 0.582, 1.004 and 1.921 at $x=0.3$, 0.5, 0.7 and 0.9, and the
+elasticity of $V^*$ in $x$ rises from 2.15 to 4.87. A surplus that grows faster in good states than in bad ones
+lets the expected future surplus rise more than proportionally with today's; K2 rules this out.
+
+\paragraph{What the wage condition does.} Assumption~\ref{ass:M} enters the proof three times: it keeps $G$
+non-negative, which the scaling step needs; it keeps the integrand $ax+G(V(x))$ non-decreasing, which
+Lemma~\ref{lem:kernel} needs through K1; and it makes $T$ a contraction. In steady state none of this is needed
+(Section~\ref{sec:model}). With anticipated changes it can be.
+
+\begin{proposition}[the wage condition cannot be dropped]\label{prop:M}
+Let the surplus move deterministically along $x_1\to x_2\to x_3\to x_3$ with $x_2=rx_1$ and $x_3=rx_2$, $r>1$, so
+that K holds. Let $V_3$ be the steady-state value at $x_3$. The equilibrium is unique and given by
+$V^*(x_3)=V^*(x_2)=V_3$, $V^*(x_1)=\beta[ax_2+G(V_3)]$. If $G(V_3)<0$, which is $\phi f(\Theta(V_3))>1-s$, and
+$ax_2+G(V_3)>0$, then $V^*(x_2)/x_2>V^*(x_1)/x_1$. With $\beta=0.96$, $s=0.4$, $\phi=0.9$, $c=0.1$, Cobb--Douglas
+matching with $A=0.5$ and $\alpha=0.5$, and $x=(1,2,4)$: $V^*=(0.14276,\,0.33476,\,0.33476)$; job-finding
+probabilities are $(0.357,\,0.837,\,0.837)$ and job-filling probabilities $(0.700,\,0.299,\,0.299)$; match values
+are $(0.140,\,0.149,\,0.349)$, all positive; and $\theta^*(x_2)/\theta^*(x_1)=5.499$, against the bound
+$(x_2/x_1)^{1/\alpha}=4$.
+\end{proposition}
+
+\begin{proof}
+At the absorbing state $V$ solves $V=\beta[ax_3+G(V)]$, whose solution is unique because $v-\beta G(v)$ is
+strictly increasing (Lemma~\ref{lem:G}(b)).
+The other two values follow from \eqref{eq:T}: $V^*(x_2)=\beta[ax_3+G(V_3)]=V_3$ and
+$V^*(x_1)=\beta[ax_2+G(V_3)]$. Then $V^*(x_2)/V^*(x_1)=(ax_3+G)/(ax_2+G)$ with $G=G(V_3)$, which exceeds
+$x_3/x_2=r=x_2/x_1$ exactly when $G<0$, given that $ax_2+G>0$. By Lemma~\ref{lem:G}(a), $G(v)=v(m-\phi f(\Theta(v)))$
+for $v>c/q_0$. The numbers are computed in 40-digit arithmetic.
+\end{proof}
+
+In the example, $\phi f/\eta$ at the top state is 1.51 against $1-s=0.6$: the part of the wage that rewards the
+worker's outside option rises so fast with tightness that the firm's continuation value of a match falls as the
+value of a new match rises. When the economy expects to move to that state, the value of a new match in the
+lowest state is depressed by more than the surplus there, and tightness rises more than proportionally between
+the two lower states. In this deterministic chain the bound fails exactly when $G(V_3)<0$; we do not know whether
+a failure is possible when $G$ is positive at every equilibrium value but falling.
+
+\begin{proposition}[two states need no wage condition]\label{prop:two}
+Let $X=\{x_1<x_2\}$ with $P(x_1\to x_2)=p$ and $P(x_2\to x_1)=p'$, and $p+p'\le1$ (K1; K2 then holds
+automatically). For any matching function as in Section~\ref{sec:model} and any $\phi\in[0,1)$, every bounded
+equilibrium satisfies $0<V_1\le V_2$ and $V_2/x_2\le V_1/x_1$.
+\end{proposition}
+
+\begin{proof}
+Write $J_i=ax_i+G(V_i)$. (i) Subtracting the two equations gives $V_2-V_1=\beta(1-p-p')(J_2-J_1)$. If $V_1>V_2$,
+then $p+p'<1$ and $J_1>J_2$; by Lemma~\ref{lem:G}(b), $J_1-J_2\le m(V_1-V_2)-a(x_2-x_1)<m(V_1-V_2)$, so
+$V_1-V_2<\beta m(V_1-V_2)$, a contradiction. Hence $V_1\le V_2$ and $J_2\ge J_1$ (directly if $p+p'<1$; if
+$p+p'=1$ then $V_1=V_2$ and $J_2>J_1$). (ii) $V_1=\beta[(1-p)J_1+pJ_2]\ge\beta J_1=\beta ax_1+\beta G(V_1)$. If
+$V_1\le0$, then $G(V_1)=mV_1$ and $V_1(1-\beta m)\ge\beta ax_1>0$, a contradiction. So $0<V_1\le V_2$. (iii) Let
+$\Lambda=x_2/x_1$ and $\mu=V_2/V_1$, and suppose $\mu>\Lambda$. Then $ax_2<\mu ax_1$, and by Lemma~\ref{lem:G}(a)
+$G(V_2)\le\mu G(V_1)$, so $J_2<\mu J_1$. If $J_1\le0$ this makes $J_2<0$ and $V_2<0$, which (ii) excludes; so
+$J_1>0$ and $r=J_2/J_1\in[1,\mu)$. Now $\mu=h(r)$ with $h(t)=(p'+(1-p')t)/((1-p)+pt)$, which is non-decreasing
+because its derivative has the sign of $1-p-p'\ge0$; so $\mu\le h(\mu)$. If $p=p'=0$, $h$ is the identity and
+$\mu=r<\mu$. Otherwise $t-h(t)=(t-1)(pt+p')/((1-p)+pt)>0$ for $t>1$, and $\mu>\Lambda>1$, a contradiction.
+\end{proof}
+
+So the failure in Proposition~\ref{prop:M} needs at least three states. In 1{,}490 random two-state chains with
+K1 and no wage condition, the programs find every equilibrium on a grid of starting points and none violates the
+bound, as Proposition~\ref{prop:two} requires.
+
+\section{Productivity that can fall below home production}\label{sec:gauss}
+
+The processes used in practice are autoregressions in productivity, $y'=\mu+\rho(y-\mu)+\sigma\varepsilon$ or
+$\ln y'=\mu+\rho\ln y+\sigma\varepsilon$, usually with Gaussian $\varepsilon$. They violate K near $y=z$, and with
+unbounded shocks they carry productivity below $z$, where a continuing match produces less than home production. A
+different invariant set works for them: concave functions.
+
+\subsection{Concave transitions}
+
+Let productivity live on an interval $Y\subseteq\R$ and follow $y'=\chi(y,\varepsilon)$ with $\varepsilon$ i.i.d.,
+where $\chi:Y\times E\to Y$ is measurable and, for each $\varepsilon$, concave and non-decreasing in $y$. Both
+autoregressions above qualify: the first with $Y=\R$, the second with $Y=(0,\infty)$ because $y\mapsto y^\rho
+e^{\mu+\sigma\varepsilon}$ is concave and increasing for $\rho\in[0,1]$. We assume
+\[
+\E|\chi(y,\varepsilon)|\le a_0+b|y|\quad\text{with }a_0\ge0,\ \beta m b<1 .
+\]
+For the linear autoregression with $\rho\in[0,1]$ take $b=\rho$; for the log-autoregression with $\rho\in[0,1)$,
+$\E\chi=y^\rho e^{\mu+\sigma^2/2}$ lies below any line of positive slope plus a constant, so any $b>0$ works. Equilibria are measurable $V$ with
+$\sup_y|V(y)|/(k+|y|)<\infty$ for some $k$, and \eqref{eq:T} is written in productivity:
+$V(y)=\beta\E[a(\chi(y,\varepsilon)-z)+G(V(\chi(y,\varepsilon)))]$.
+
+\begin{assumption}[C and W]\label{ass:CW}
+(C) $f(\theta)/\eta(\theta)$ is non-decreasing in $\theta$. (W) $\phi\,\sup_\theta f(\theta)/\eta(\theta)\le1-s$.
+\end{assumption}
+
+By \eqref{eq:dTheta}, C says that $\Theta$ is convex, so $G$ is concave on $\R$ (it equals $mv$ below $c/q_0$); W says
+that $G$ is non-decreasing on $\R$. Telephone-line matching satisfies both when $\phi\le B(1-s)$. Cobb--Douglas
+matching satisfies C but not W, because $f/\eta$ is unbounded; a Cobb--Douglas function whose job-finding
+probability is capped by a telephone-line tail can be made to satisfy both. We use the telephone-line form in
+the examples.
+
+Let $\tilde U$ be the solution of $\tilde U(y)=\beta\E[\chi(y,\varepsilon)-z+m\min\{\tilde U(\chi(y,\varepsilon)),0\}]$
+and let $R(y)=\sum_{j\ge1}\beta^jm^{j-1}\E_y[y_j-z]$, the value of the expected surplus over the life of a match
+started next period, without bargaining. Neither involves $\phi$, $c$ or the matching function.
+
+\begin{theorem}\label{thm:concave}
+Under Assumption~\ref{ass:CW} and the growth condition:
+\begin{enumerate}
+\item There is exactly one equilibrium $V^*$ of at most linear growth; it is concave and non-decreasing in $y$.
+\item $(1-\phi)\tilde U\le V^*\le(1-\phi)R$.
+\item If $z$ is an interior point of $Y$ and $V^*(z)\ge0$, then $V^*(y)/(y-z)$ is non-increasing on $\{y>z\}$, and the arc and elasticity
+bounds of Theorem~\ref{thm:bound}(1)--(2) hold for states above $z$ with $\theta^*>0$. In particular this holds if
+$\tilde U(z)\ge0$.
+\item If $z$ is an interior point of $Y$, $V^*(z)<0$ and $V^*>0$ somewhere, then $V^*$ has a unique zero $y_0>z$, its right derivative at
+$y_0$ is positive, and the elasticity of $V^*$ with respect to $y-z$ tends to infinity as $y\downarrow y_0$. If
+$q_0=\infty$, tightness is positive for $y>y_0$ and the elasticity bound fails on an interval of states with
+positive tightness. By part (2), $V^*(z)<0$ holds in particular if $R(y_1)<0$ for some $y_1\ge z$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Under W, $G$ is non-decreasing with slope at most $m$ on $\R$, so $|G(v_1)-G(v_2)|\le m|v_1-v_2|$. Let
+$w(y)=k+|y|$. Then $\E w(\chi(y,\varepsilon))\le k+a_0+b|y|\le B_k\,w(y)$ with $B_k=\max\{(k+a_0)/k,b\}$, and
+$\beta mB_k<1$ for $k$ large. Then $|TV_1-TV_2|(y)\le\beta m\|V_1-V_2\|_w\E w(\chi(y,\varepsilon))$, so $T$ is a
+contraction in $\|V\|_w=\sup|V|/w$ on the complete space of functions with finite norm, and $T$ maps this space into
+itself. The set of concave non-decreasing functions with finite norm is closed under convergence in $\|\cdot\|_w$
+(which implies pointwise convergence) and contains $0$. If $V$ is concave and non-decreasing, then for each
+$\varepsilon$ the map $y\mapsto V(\chi(y,\varepsilon))$ is concave and non-decreasing (a concave non-decreasing
+function of a concave function), so is $G(V(\chi(y,\varepsilon)))$ under C and W, and so is
+$a(\chi(y,\varepsilon)-z)$; expectations keep both properties. So the fixed point is concave and non-decreasing.
+
+(2) $T$ is monotone because $G$ is non-decreasing. Since $G(v)\le mv$ (Lemma~\ref{lem:G}(b) with $G(0)=0$),
+$V^*=TV^*\le\bar TV^*$, where $\bar TV=\beta\E[a(\chi-z)+mV(\chi)]$ is monotone and a contraction in the same norm;
+iterating, $V^*\le\bar T^nV^*\to aR$. Since $G$ is non-decreasing with $G(0)=0$ and $G(v)=mv$ for $v<0$,
+$G(v)\ge\psi(v):=m\min\{v,0\}$. With $T_\psi$ the operator with $\psi$ in place of $G$, $V^*\ge T_\psi V^*\ge
+T_\psi^2V^*\ge\dots$, whose limit is the fixed point of $T_\psi$; because $\psi$ is positively homogeneous, that
+fixed point is $a\tilde U$.
+
+(3) For $z<y_1<y_2$ let $t=(y_1-z)/(y_2-z)$. Concavity gives $V^*(y_1)\ge tV^*(y_2)+(1-t)V^*(z)\ge tV^*(y_2)$. With
+monotonicity, $V^*$ is star-shaped in $x=y-z$ on the states where it is positive, and the proofs of
+Theorem~\ref{thm:bound}(1)--(2) apply (with one-sided derivatives, which exist everywhere for a concave function).
+The last claim is part (2).
+
+(4) A concave non-decreasing function that is negative at $z$ and positive somewhere crosses zero at a unique point
+$y_0>z$: if it vanished on an interval, concavity and monotonicity would make it non-positive to the right. If the
+right derivative at $y_0$ were zero, concavity would give $V^*\le0$ to the right of $y_0$; so it is positive.
+Hence $(y-z)V^{*\prime}_+(y)/V^*(y)\to\infty$ as $y\downarrow y_0$. If $q_0=\infty$, $\theta^*>0$ wherever $V^*>0$,
+and $\varepsilon_{\theta,y}=\varepsilon_{V,x}\,(y/x)/\eta$ exceeds $(1/\eta)\,y/(y-z)$ wherever $\varepsilon_{V,x}>1$.
+The last claim follows from part (2): $R(y_1)<0$ gives $V^*(y_1)<0$, hence $V^*(z)\le V^*(y_1)<0$. (For the two
+autoregressions above with $\rho>0$, $V^*>0$ somewhere is automatic: $V^*(y)-V^*(y_1)\ge\beta a\E[\chi(y,\varepsilon)-\chi(y_1,\varepsilon)]$
+for $y>y_1$, because $G(V^*(\chi))$ is non-decreasing in $y$, and the right side is unbounded.)
+\end{proof}
+
+Part~(3) of the theorem is a statement about states above $z$; below $z$ the surplus is negative and the bound
+has no meaning. Parts~(3) and~(4) show that, for these processes, the sign of the value of a new match at $y=z$
+decides whether the bound holds. That value is negative when a match started at $y=z$ is expected to lose more in
+the bad states it will visit than it gains in the good ones. Matches are not dissolved when their value is negative
+(Section~\ref{sec:model}); with endogenous separation the losses below $z$ would be truncated, and the argument
+would have to be redone.
+
+When $q_0<\infty$, as for telephone-line matching, tightness is zero up to the entry threshold $y_e$ at which
+$V^*(y_e)=c/q_0$, and the rise of $V^*/(y-z)$ just above $y_0$ can lie entirely in the region without entry. The next
+proposition shows that the failure can nevertheless reach states with positive entry.
+
+\begin{proposition}[a Gaussian failure with positive entry]\label{prop:gauss}
+Let $\ln y'=\rho\ln y+\sigma\varepsilon$ with $\varepsilon\sim N(0,1)$, $\rho=0.9$, $\sigma=0.05$; $\beta=0.99$,
+$s=0.1$, $\phi=0.5$, $z=1.1$; telephone-line matching with $A=B=1$ and $c=0.03$. Assumption~\ref{ass:CW} holds,
+job-finding probabilities are below one, and job-filling probabilities are at most one, and below one in every
+state with entry. There is an entry threshold
+$y_e>1.19$ such that $\theta^*(y)>0$ exactly for $y>y_e$, and a $\delta>0$ such that $V^*(y)/(y-z)$ is strictly
+increasing on $[y_e,y_e+\delta]$. At almost every $y\in(y_e,y_e+\delta)$ the elasticity of tightness exceeds
+$(1/\eta(\theta^*(y)))\,y/(y-z)$, and the match value is positive there.
+\end{proposition}
+
+\begin{proof}
+C holds since $f/\eta=1/B$ is constant, and W since $\phi=0.5\le1-s$; $q=1/(1+\theta)\le1$ and
+$f=\theta/(1+\theta)<1$. Let $k(y)=\beta a\rho\,e^{\sigma^2/2}y^{\rho-1}$. For $y<y'$, Theorem~\ref{thm:concave}(1)
+gives $V^*(y')-V^*(y)\ge\beta a\,e^{\sigma^2/2}(y'^{\rho}-y^\rho)$, because $G(V^*(\chi))$ is non-decreasing in $y$;
+so every Dini derivative of $V^*$ at $y$ is at least $k(y)$, and $V^*(y)\to\infty$ as $y\to\infty$. With
+$\E_y y_j=\exp\big(\rho^j\ln y+\sigma^2(1-\rho^{2j})/(2(1-\rho^2))\big)$, a computation in 40-digit arithmetic (a
+sum of 400 terms plus a bound on the remainder) gives $R(1.19)<0$ (its value is $-0.0366$); by
+Theorem~\ref{thm:concave}(2), $V^*(1.19)<0<c/q_0=c$. Since $V^*$ is continuous, increasing and unbounded, there is
+a unique $y_e>1.19$ with $V^*(y_e)=c$, and $\theta^*(y)>0$ exactly for $y>y_e$. The function $(y-z)k(y)$ is
+increasing on $y>z$ (its derivative has the sign of $\rho y+(1-\rho)z>0$), and at $y=1.19$ it equals $0.0394>0.03$. Hence
+$(y_e-z)k(y_e)>c=V^*(y_e)$, and by continuity $(y-z)k(y)>V^*(y)$ on $[y_e,y_e+\delta]$ for some $\delta>0$. There
+$V^*$ is Lipschitz (it is concave) and, almost everywhere,
+$\frac{d}{dy}\frac{V^*(y)}{y-z}=\frac{(y-z)V^{*\prime}(y)-V^*(y)}{(y-z)^2}\ge\frac{(y-z)k(y)-V^*(y)}{(y-z)^2}>0$,
+so $V^*/(y-z)$ is strictly increasing and $\varepsilon_{V,x}>1$ almost everywhere on the interval. Finally
+$J=a(y-z)+G(V^*)>0$ there because $y>z$ and $G(V^*)\ge0$ when $V^*\ge0$.
+\end{proof}
+
+\paragraph{The example computed.} Solving the example on a grid (Section~\ref{sec:programs}) gives
+$V^*(z)=-0.2225$, an entry threshold $y_e=1.2369$, which is 1.85 stationary standard deviations of $\ln y$ above
+its mean, an elasticity of $V^*$ with respect to $y-z$ of about 6 to 7 just above $y_e$ (6.1 and 6.7 on the two
+grids; the slope of $G$ changes at $y_e$, so the value at the first grid point depends on the grid), and an
+elasticity above one on all positive-entry states up to $y\approx1.497$, a band of stationary probability 0.032.
+At $y=2$, 5 and 50 the elasticity is 0.94, 0.92 and 0.88: it falls towards $\rho$ at high productivity
+(Section~\ref{sec:sharp}). $V^*$ is increasing and concave on the grid. Figure~\ref{fig:example} shows the elasticity and the bound of
+Section~\ref{sec:sharp}.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=5.2cm,y=0.75cm]
+\draw[->] (1.2,0) -- (3.08,0) node[below left] {$y$};
+\draw[->] (1.2,0) -- (1.2,8.4) node[above right] {elasticity};
+\foreach \t in {1.5,2,2.5,3} \draw (\t,0) -- (\t,-0.12) node[below] {\small\t};
+\foreach \t in {0,1,2,4,6,8} \draw (1.2,\t) -- (1.18,\t) node[left] {\small\t};
+\draw[dashed] (1.2,1) -- (3.0,1);
+\draw[dotted] (1.2369,0) node[below] {\small $y_e$} -- (1.2369,8.2);
+\draw[thick] plot[smooth] coordinates {(1.2394,6.1664) (1.2461,4.9244) (1.2528,3.9967) (1.2595,3.424) (1.2662,3.0731) (1.2729,2.797) (1.2796,2.5341) (1.2863,2.2493) (1.2929,2.1314) (1.2996,2.0164) (1.3063,1.9233) (1.3130,1.7188) (1.3197,1.6626) (1.3264,1.6081) (1.3331,1.5553) (1.3398,1.4616) (1.3465,1.3899) (1.3532,1.3642) (1.3599,1.3337) (1.3665,1.3034) (1.3732,1.2268) (1.3799,1.2119) (1.3866,1.1969) (1.3933,1.1785) (1.4000,1.1525) (1.4200,1.1003) (1.4745,1.0155) (1.5290,0.983) (1.5834,0.9639) (1.6379,0.955) (1.6924,0.9498) (1.7469,0.9469) (1.8014,0.9451) (1.8559,0.9438) (1.9103,0.9429) (1.9648,0.9422) (2.0193,0.9415) (2.0738,0.9409) (2.1283,0.9403) (2.1828,0.9397) (2.2372,0.9391) (2.2917,0.9385) (2.3462,0.9379) (2.4007,0.9373) (2.4552,0.9367) (2.5097,0.9361) (2.5641,0.9355) (2.6186,0.9349) (2.6731,0.9343) (2.7276,0.9338) (2.7821,0.9332) (2.8366,0.9326) (2.8910,0.932) (2.9455,0.9315) (3.0000,0.9309)};
+\draw[thick,gray] plot[smooth] coordinates {(1.2729,7.7665) (1.2796,7.2583) (1.2863,6.8830) (1.2929,6.5755) (1.2996,6.3161) (1.3063,6.0952) (1.3130,5.9158) (1.3197,5.7696) (1.3264,5.6393) (1.3331,5.5239) (1.3398,5.4217) (1.3465,5.3412) (1.3532,5.2674) (1.3599,5.1998) (1.3665,5.1384) (1.3732,5.0853) (1.3799,5.0392) (1.3866,4.9959) (1.3933,4.9555) (1.4000,4.9182) (1.4200,4.8267) (1.4745,4.6444) (1.5290,4.5120) (1.5834,4.4013) (1.6379,4.3023) (1.6924,4.2107) (1.7469,4.1247) (1.8014,4.0433) (1.8559,3.9659) (1.9103,3.8923) (1.9648,3.8221) (2.0193,3.7551) (2.0738,3.6912) (2.1283,3.6300) (2.1828,3.5716) (2.2372,3.5156) (2.2917,3.4620) (2.3462,3.4106) (2.4007,3.3612) (2.4552,3.3139) (2.5097,3.2684) (2.5641,3.2247) (2.6186,3.1826) (2.6731,3.1421) (2.7276,3.1031) (2.7821,3.0654) (2.8366,3.0291) (2.8910,2.9941) (2.9455,2.9603) (3.0000,2.9276)};
+\node[anchor=west] at (1.9,7.6) {\small gray: bound of Theorem~\ref{thm:sharp}(4)};
+\node[anchor=west] at (1.9,6.9) {\small black: $\varepsilon_{V,x}$ computed};
+\node[anchor=west] at (1.9,6.2) {\small dashed: fundamental-surplus bound};
+\end{tikzpicture}
+\caption{The example of Proposition~\ref{prop:gauss}: the elasticity of $V^*$ with respect to the fundamental
+surplus $y-z$ on states with positive entry ($y>y_e$), computed on the 8{,}001-point grid; the fundamental-surplus
+bound (one); and the bound $\rho(1-z/y)(V^*-v_0)/V^*$ of Theorem~\ref{thm:sharp}(4), drawn where it is below 8.}
+\label{fig:example}
+\end{figure}
+
+In this example home production exceeds mean productivity ($\E y=e^{\sigma^2/(2(1-\rho^2))}\approx1.007$), so new
+jobs are created only in good times, and $R(1.19)<0$ is a transparent sufficient condition. The failure does not
+need $z$ above mean productivity. Table~\ref{tab:hm} reports computations for a weekly process with the persistence
+and volatility used by Hagedorn and Manovskii (2008), $\rho=0.9895$ and $\sigma=0.0034$, with $z=0.95$, below the
+mean, and telephone-line matching. With $\phi=0.052$, close to their bargaining weight, $V^*(z)>0$ and the bound holds.
+With $\phi=0.5$ and a low vacancy cost, $V^*(z)<0$, and the elasticity of $V^*$ in the surplus exceeds one on
+positive-entry states about two standard deviations below the mean; with a higher vacancy cost the bound holds
+again. These are floating-point computations, not proofs.
+
+\begin{table}[t]
+\centering
+\caption{Weekly process $\ln y'=0.9895\ln y+0.0034\,\varepsilon$, $z=0.95$, $\beta=0.99^{1/12}$, $s=0.0081$,
+telephone-line matching with $A=B=1$. Computed on two grids of 4{,}001 and 8{,}001 points (first and second entry);
+``sd'' is the distance of $\ln y_e$ from the mean of $\ln y$ in stationary standard deviations.}\label{tab:hm}
+\smallskip
+\begin{tabular}{rrrrr}
+\toprule
+$\phi$ & $c$ & $V^*(z)$ & $y_e$ (sd) & largest $\varepsilon_{V,x}$ with $\theta>0$\\
+\midrule
+0.052 & 0.01 & 0.1141 / 0.1141 & 0.9436 ($-2.47$) / 0.9435 ($-2.47$) & 0.953 / 0.953\\
+0.5 & 0.01 & $-0.0082$ / $-0.0082$ & 0.9547 ($-1.97$) / 0.9547 ($-1.97$) & 1.286 / 1.299\\
+0.5 & 0.2 & 0.1562 / 0.1562 & 0.9585 ($-1.80$) / 0.9585 ($-1.80$) & 0.594 / 0.594\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The primitive condition in four calibrations.} Theorem~\ref{thm:concave}(3) gives a sufficient
+condition that involves neither bargaining power nor the matching function: $\tilde U(z)\ge0$. When it holds the
+bound holds above $z$ for every $\phi$ and every matching function that satisfies Assumption~\ref{ass:CW}.
+Table~\ref{tab:u} reports $\tilde U(z)$ for log-autoregressions with mean log productivity zero and parameters of
+the kind used in the literature. It is positive in three of them, so there the bound holds above $z$ for the
+uncensored Gaussian process. In the weekly process of Table~\ref{tab:hm} it is negative, and the sign of $V^*(z)$
+then depends on bargaining power and vacancy costs, as the table shows.
+
+\begin{table}[t]
+\centering
+\caption{The primitive condition $\tilde U(z)\ge0$ for $\ln y'=\rho\ln y+\sigma\varepsilon$, Gaussian
+$\varepsilon$. Computed on two grids (2{,}001 and 4{,}001 points); ``sd'' is $\ln z$ in stationary standard
+deviations of $\ln y$.}\label{tab:u}
+\smallskip
+\begin{tabular}{lrrrrrrr}
+\toprule
+Process & $\rho$ & $\sigma$ & $z$ & $\beta$ & $s$ & sd & $\tilde U(z)$\\
+\midrule
+Shimer-type quarterly & 0.878 & 0.0165 & 0.40 & 0.988 & 0.1 & $-26.6$ & 0.0468\\
+Quarterly, $z=0.9$ & 0.95 & 0.007 & 0.90 & 0.988 & 0.1 & $-4.7$ & 0.0044\\
+Monthly, $z=0.8$ & 0.983 & 0.007 & 0.80 & 0.996 & 0.034 & $-5.9$ & 0.0015\\
+Weekly, $z=0.95$ & 0.9895 & 0.0034 & 0.95 & $0.99^{1/12}$ & 0.0081 & $-2.2$ & $-0.0393$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{A sharp replacement for the log-autoregression}\label{sec:sharp}
+
+Theorem~\ref{thm:concave} anchors the value of a new match at $y=z$, where it may be negative. For the
+log-autoregression a better anchor is $y=0$, an absorbing point of $y\mapsto y^\rho e^{\varepsilon}$.
+
+\begin{theorem}\label{thm:sharp}
+Let $y'=y^\rho e^{\varepsilon}$ with $\rho\in(0,1)$ and $\varepsilon$ i.i.d. with $\E e^{\varepsilon}<\infty$ (a
+constant $\mu$ and a scale $\sigma$ are absorbed into $\varepsilon$). Let $z\ge0$, let Assumption~\ref{ass:CW}
+hold, and let
+\[
+v_0=-\frac{\beta(1-\phi)z}{1-\beta(1-s)}\le0,
+\]
+the value of a new match if productivity were zero forever. Then for all $y>0$ and $\lambda\ge1$:
+\begin{enumerate}
+\item $V^*(y)-v_0\ge\beta(1-\phi)\,\E e^{\varepsilon}\,y^\rho>0$;
+\item $V^*(\lambda y)-v_0\le\lambda^\rho\,[V^*(y)-v_0]$;
+\item $(V^*(y)-v_0)/y^\rho$ is non-increasing and converges to a limit $\ell\ge\beta(1-\phi)\E e^\varepsilon$ as
+$y\to\infty$. Hence no exponent below $\rho$ can replace $\rho$ in (2), and for every fixed $\lambda>1$ the arc
+elasticity $\ln\frac{V^*(\lambda y)-v_0}{V^*(y)-v_0}/\ln\lambda$ tends to $\rho$ as $y\to\infty$.
+\item Wherever $V^*$ is differentiable, $yV^{*\prime}(y)\le\rho\,(V^*(y)-v_0)$. In states with $\theta^*>0$,
+\[
+\varepsilon_{\theta,y}\le\frac{\rho}{\eta(\theta^*(y))}\,\frac{V^*(y)-v_0}{V^*(y)},
+\]
+and in states with $\theta^*>0$ and $y>z$,
+\[
+\varepsilon_{V,x}\le\rho\Big(1-\frac zy\Big)\frac{V^*(y)-v_0}{V^*(y)}.
+\]
+In particular the fundamental-surplus bound holds at such a $y$ whenever
+$V^*(y)\ge\rho(1-z/y)\,|v_0|/\big(1-\rho(1-z/y)\big)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Extend the process to $Y=[0,\infty)$ with $\chi(0,\varepsilon)=0$. On $[0,\infty)$, $\chi$ is concave and
+non-decreasing in $y$ and satisfies the growth condition, so Theorem~\ref{thm:concave}(1) gives a unique
+equilibrium on $[0,\infty)$ that is concave and non-decreasing. Its restriction to $(0,\infty)$ solves the
+equilibrium equation there, because $\chi$ maps $(0,\infty)$ into itself, so it is $V^*$ by uniqueness. At $y=0$
+the equation reads $v=\beta[-az+G(v)]$; its unique solution (Lemma~\ref{lem:G}(b), as $v-\beta G(v)$ is strictly
+increasing) is $v_0$, because $v_0\le0\le c/q_0$ gives $G(v_0)=mv_0$. Define
+\[
+H(u)=au+G(V^*(u))-G(v_0),\qquad u\ge0 .
+\]
+Subtracting the equation at $0$ from the equation at $y$ gives $V^*(y)-v_0=\beta\E H(y^\rho e^\varepsilon)$. $H$ is
+concave on $[0,\infty)$ (a linear function plus a concave non-decreasing function of a concave non-decreasing one),
+$H(0)=0$, and $H(u)\ge au$ because $V^*(u)\ge V^*(0)=v_0$ and $G$ is non-decreasing. Concavity and $H(0)=0$ give
+$H(tu)\ge tH(u)$ for $t\in[0,1]$, that is, $H(\lambda' u)\le\lambda'H(u)$ for $\lambda'\ge1$.
+
+(1) $V^*(y)-v_0=\beta\E H(y^\rho e^\varepsilon)\ge\beta a\E[y^\rho e^\varepsilon]$. (2) With the same shock,
+$(\lambda y)^\rho e^\varepsilon=\lambda^\rho\,y^\rho e^\varepsilon$, so
+$V^*(\lambda y)-v_0=\beta\E H(\lambda^\rho y^\rho e^\varepsilon)\le\lambda^\rho\beta\E H(y^\rho e^\varepsilon)=\lambda^\rho(V^*(y)-v_0)$.
+(3) Monotonicity of $(V^*-v_0)/y^\rho$ is (2) with $\lambda=y_2/y_1$, and (1) bounds it below, so it converges to
+$\ell>0$. If (2) held with an exponent $\kappa<\rho$, then $V^*(y)-v_0\le y^\kappa(V^*(1)-v_0)$ for $y\ge1$,
+contradicting (1) for large $y$. The arc elasticity equals
+$\rho+\ln[r(\lambda y)/r(y)]/\ln\lambda$ with $r=(V^*-v_0)/y^\rho\to\ell$. (4) Subtract $V^*(y)-v_0$ from both sides of (2), divide by $\lambda-1$ and let
+$\lambda\downarrow1$: $yV^{*\prime}(y)\le\rho(V^*(y)-v_0)$. Then
+$\varepsilon_{V,y}\le\rho(V^*-v_0)/V^*$, $\varepsilon_{\theta,y}=\varepsilon_{V,y}/\eta$ and
+$\varepsilon_{V,x}=(1-z/y)\varepsilon_{V,y}$. The last inequality rearranges $\rho(1-z/y)(V^*-v_0)\le V^*$.
+\end{proof}
+
+Theorem~\ref{thm:sharp} holds whatever the sign of $V^*(z)$, so it applies where the fundamental-surplus bound
+fails. Near the entry threshold it is weak, as it must be: the factor $(V^*-v_0)/V^*$ is large when $V^*$ is small,
+which is exactly where Proposition~\ref{prop:gauss} finds the failure (at $y_e$ in that example the bound of
+part~(4) on $\varepsilon_{V,x}$ is about 17, against the computed value of about 7). Away from the threshold it is
+sharper than the fundamental-surplus bound: as $y\to\infty$, $(V^*-v_0)/V^*\to1$ and the bound on the elasticity
+of tightness tends to $\rho/\eta$ rather than $1/\eta$. With $z=0$ the anchor is $v_0=0$ and the bound is
+$\varepsilon_{\theta,y}\le\rho/\eta$ in every state. The same argument applied to a log-autoregression in the
+surplus, $x'=x^\rho e^{\varepsilon}$, gives $V^*(\lambda x)\le\lambda^\rho V^*(x)$ with anchor $V^*(0)=0$: there the
+fundamental-surplus bound holds with the factor $\rho$ in place of one.
+
+The exponent $\rho$ is sharp only in the limit of high productivity; part~(1) shows that it does not come from the
+anchor alone, since even the first-period term grows like $y^\rho$. The computations confirm part~(2) on the grid
+of the example of Proposition~\ref{prop:gauss}: the largest value of
+$[V^*(\lambda y)-v_0-\lambda^\rho(V^*(y)-v_0)]/(V^*(y)-v_0)$ over the grid and six values of $\lambda$ between 1.01 and 10 is $-3\times10^{-4}$, and $(V^*-v_0)/y^\rho$ falls
+from 4.56 at $y=1$ to 0.74 at $y=100$ and 0.63 at $y=1887$, above the lower bound 0.50 of part~(1).
+The approach to $\rho$ is slow; a heuristic reason is that the second term of $V^*-v_0$, which comes from
+$G(V^*(y'))$, grows like $\E_y[(y')^\rho]\propto y^{\rho^2}$.
+
+\section{Discussion and limits}\label{sec:limits}
+
+\paragraph{What is proved.} Theorems~\ref{thm:exist}--\ref{thm:sharp} and Propositions~\ref{prop:attained}--\ref{prop:gauss}
+are proved in the text; the proof of Proposition~\ref{prop:gauss} uses one number, $R(1.19)<0$, evaluated by
+computer. The numbers in Propositions~\ref{prop:K} and~\ref{prop:M} and in the proof of
+Proposition~\ref{prop:gauss} are evaluated in 40-digit arithmetic from closed forms or finite sums with an explicit
+bound on the remainder.
+Tables~\ref{tab:hm} and~\ref{tab:u} and the paragraph after Proposition~\ref{prop:gauss} are floating-point
+computations on grids, reported to the precision at which two grids agree.
+
+\paragraph{Limits.} The results are for the discrete-time model with Nash bargaining in every period, a constant
+vacancy cost, exogenous separation and risk-neutral agents. The two conditions of Theorem~\ref{thm:bound} are
+sufficient, not necessary: the bound can hold when they fail, as Proposition~\ref{prop:two} and the computations of
+Table~\ref{tab:hm} show. The wage condition fails for Cobb--Douglas matching at high tightness, so under
+untruncated Gaussian shocks Theorem~\ref{thm:concave} requires a cap on job finding, such as the telephone-line form
+used here; we do not settle whether the bound holds for uncapped Cobb--Douglas matching with Gaussian shocks. The
+failure in Section~\ref{sec:gauss} uses matches that continue at a loss; with endogenous separation the analysis
+must be redone. The volatility bound concerns unfiltered log tightness under the stationary distribution, and it
+requires positive tightness on the whole support. The bounds are upper bounds; with positive bargaining power
+they are typically far from attained (though not always: with a finite $q_0$ there are chains with $\phi>0$ on which
+the elasticity bound holds with equality at some states), and we do not give a sharper constant that depends on
+bargaining power. The example of
+Proposition~\ref{prop:gauss} has home production above mean productivity; the failures with home production below
+mean productivity are computed, not proved.
+
+\paragraph{What the results mean for the volatility debate.} Ljungqvist and Sargent's conclusion that only a small
+fundamental surplus can make unemployment volatile is a statement about steady states. Theorem~\ref{thm:bound} shows
+that it survives uncertainty whenever the wage feedback is non-decreasing and the surplus does not grow faster in
+good states than in bad states, with the fundamental surplus measured in the lowest state that the economy visits.
+For the concave processes of Section~\ref{sec:gauss}, Theorem~\ref{thm:concave} ties a failure to a negative value
+of a new match at $y=z$ and places the rise of $V/x$ just above the zero of $V$, where the value of a new match is
+small relative to its slope; in the example of Proposition~\ref{prop:gauss} the failure covers a band of states
+starting at the entry threshold. Theorem~\ref{thm:sharp} gives a bound that holds there as well. None of these
+results makes the canonical model volatile without a small fundamental surplus: they say when the steady-state
+diagnosis can be applied state by state, and what replaces it when it cannot.
+
+\section{The wage under Nash bargaining in every period}\label{sec:wage}
+
+This section spells out the derivation of $w_t=z+\phi(x_t+c\theta_t)$ used in Section~\ref{sec:model}, because the
+results depend on it (Remark~\ref{rem:uses}). Write $f_t=f(\theta_t)$ and $S_t=W_t-U_t$. From the worker's two
+Bellman equations,
+\[
+S_t=w_t-z+\beta\E_t\big[mW_{t+1}+sU_{t+1}-f_tW_{t+1}-(1-f_t)U_{t+1}\big]=w_t-z+\beta(m-f_t)\E_tS_{t+1}.
+\]
+Nash bargaining in every state gives $(1-\phi)S_t=\phi J_t$ at $t$ and at $t+1$, so
+$\E_tS_{t+1}=\frac{\phi}{1-\phi}\E_tJ_{t+1}$. Substituting this and $J_t=y_t-w_t+\beta m\E_tJ_{t+1}$ into
+$(1-\phi)S_t=\phi J_t$,
+\[
+(1-\phi)(w_t-z)+\phi\beta(m-f_t)\E_tJ_{t+1}=\phi(y_t-w_t)+\phi\beta m\E_tJ_{t+1},
+\]
+so $w_t=z+\phi(y_t-z)+\phi f_t\,\beta\E_tJ_{t+1}$. If $\theta_t>0$, free entry gives $\beta\E_tJ_{t+1}=c/q(\theta_t)$,
+so $f_t\beta\E_tJ_{t+1}=c\theta_t$; if $\theta_t=0$, $f_t=0=c\theta_t$. The value of unemployment enters only
+through $S$, and its forward-looking part cancels, whatever the process for productivity. Then
+$J_t=a x_t-\phi c\theta_t+\beta m\E_tJ_{t+1}=ax_t+G(v_t)$.
+
+If instead the flow outside option is the annuity value of unemployment, as in a flow-wage formula
+$w_t=\phi y_t+(1-\phi)(1-\beta)U_t$, the expected change in the value of unemployment between $t$ and $t+1$ enters
+the wage. With permanent productivity the two rules coincide; under uncertainty they differ, and the proofs above
+do not apply to the second.
+
+\section{Programs}\label{sec:programs}
+
+Three Python programs check the statements and compute the tables; they use NumPy, SciPy and mpmath. The program
+\texttt{finite\_chains.py} solves 4{,}000 random finite chains that satisfy Assumptions~\ref{ass:M} and~\ref{ass:K}
+exactly (half with Cobb--Douglas and half with telephone-line matching, roughly) and checks
+Theorems~\ref{thm:exist} and~\ref{thm:bound}; it evaluates Propositions~\ref{prop:attained}--\ref{prop:M} in 40-digit
+arithmetic and searches random two-state chains for equilibria that violate Proposition~\ref{prop:two}. The program
+\texttt{gaussian.py} evaluates $R(1.19)$ and the inequality in the proof of Proposition~\ref{prop:gauss} in 40-digit
+arithmetic, solves the example on two grids, checks concavity, monotonicity and the inequality of
+Theorem~\ref{thm:sharp}, checks Theorem~\ref{thm:concave}(3) on a quarterly calibration with $V^*(z)>0$, and computes
+Tables~\ref{tab:hm} and~\ref{tab:u}. It solves the equation in $\ln y$ on a uniform grid with 60-node Gauss--Hermite
+quadrature and linear interpolation; for the example the grid is wide enough that no quadrature node leaves it, and
+for the tables it covers ten stationary standard deviations on each side of the mean, with nodes outside clipped to
+the ends. The module \texttt{gauss\_solver.py} contains the solver and \texttt{dmp.py} the matching functions.
+
+\section{How this work was carried out}\label{sec:ai}
+
+{\sloppy The modeling work in this paper was carried out by the author with the use of two AI systems, Astra~6.3
+(OpenAI) and Claude Fable~5.2 (Anthropic), under the author's direction and step-by-step guidance. The author chose
+the problem, directed the work at each stage, decided which results to pursue and set the standards of
+verification. Under that direction the AI systems were used to derive and check the proofs, to write the programs,
+to run the computations and to draft the text. The author has read the statements of the results and followed the
+overall structure of the proofs, but has not checked every argument line by line. The line-by-line verification was
+delegated to a second AI system, Claude Fable 5.2, which checked the arguments separately and corrected them where
+needed. The author is responsible for the content and for any errors. The results have not yet been peer
+reviewed.\par}
+
+\textbf{Status of the claims:} \emph{Proved in the text:} Lemmas~\ref{lem:G}--\ref{lem:kernel},
+Theorems~\ref{thm:exist}--\ref{thm:sharp} and Propositions~\ref{prop:attained}--\ref{prop:gauss} (the proof of
+Proposition~\ref{prop:gauss} uses the computer evaluation of $R(1.19)$). \emph{Evaluated
+in 40-digit arithmetic:} the numbers in Propositions~\ref{prop:K} and~\ref{prop:M} and the two inequalities in the
+proof of Proposition~\ref{prop:gauss}. \emph{Checked numerically:} Theorems~\ref{thm:exist} and~\ref{thm:bound} on
+random finite chains, Proposition~\ref{prop:two} on random two-state chains, and Theorems~\ref{thm:concave}
+and~\ref{thm:sharp} on grid solutions. \emph{Computed only:} Tables~\ref{tab:hm} and~\ref{tab:u} and the description
+of the example after Proposition~\ref{prop:gauss}. \emph{Taken from the literature:} the steady-state decomposition
+\eqref{eq:ls} (Ljungqvist and Sargent, 2017; Hornstein, Krusell and Violante, 2005) and the contraction-mapping facts
+(Stokey, Lucas and Prescott, 1989).
+
+\textbf{Limits:} They are listed in Section~\ref{sec:limits}. In short: Nash bargaining in every period, exogenous
+separation and a constant vacancy cost; the two conditions of Theorem~\ref{thm:bound} are sufficient, not
+necessary; uncapped Cobb--Douglas matching with Gaussian shocks is not covered; failures with home production below
+mean productivity are computed, not proved.
+
+{\sloppy\textbf{Programs and saved outputs:} The programs and their saved outputs are in the repository that
+accompanies this paper (folders \texttt{code} and \texttt{results}). Section~\ref{sec:programs} describes them, and
+the file \texttt{code/README.md} gives the command and the run time of each.\par}
+
+\begin{thebibliography}{99}
+\small
+
+\bibitem{cet} Christiano, L. J., Eichenbaum, M. S., and Trabandt, M. (2021).
+Why is unemployment so countercyclical?
+\emph{Review of Economic Dynamics}, 41, 4--37.
+\href{https://doi.org/10.1016/j.red.2021.04.008}{doi:10.1016/j.red.2021.04.008}.
+
+\bibitem{hm} Hagedorn, M., and Manovskii, I. (2008).
+The cyclical behavior of equilibrium unemployment and vacancies revisited.
+\emph{American Economic Review}, 98(4), 1692--1706.
+\href{https://doi.org/10.1257/aer.98.4.1692}{doi:10.1257/aer.98.4.1692}.
+
+\bibitem{hkv} Hornstein, A., Krusell, P., and Violante, G. L. (2005).
+Unemployment and vacancy fluctuations in the matching model: inspecting the mechanism.
+\emph{Federal Reserve Bank of Richmond Economic Quarterly}, 91(3), 19--50.
+
+\bibitem{hosios} Hosios, A. J. (1990).
+On the efficiency of matching and related models of search and unemployment.
+\emph{Review of Economic Studies}, 57(2), 279--298.
+\href{https://doi.org/10.2307/2297382}{doi:10.2307/2297382}.
+
+\bibitem{ls17} Ljungqvist, L., and Sargent, T. J. (2017).
+The fundamental surplus.
+\emph{American Economic Review}, 107(9), 2630--2665.
+\href{https://doi.org/10.1257/aer.20150233}{doi:10.1257/aer.20150233}.
+
+\bibitem{ls21} Ljungqvist, L., and Sargent, T. J. (2021).
+The fundamental surplus strikes again.
+\emph{Review of Economic Dynamics}, 41, 38--51.
+\href{https://doi.org/10.1016/j.red.2021.04.007}{doi:10.1016/j.red.2021.04.007}.
+
+\bibitem{msx} Mitra, I., Seo, T., and Xu, Y. (2024).
+High discounts and low fundamental surplus: an equivalence result for unemployment fluctuations.
+\emph{Management Science}, 70(6), 4051--4068.
+\href{https://doi.org/10.1287/mnsc.2022.03712}{doi:10.1287/mnsc.2022.03712}.
+
+\bibitem{mn} Mortensen, D. T., and Nagyp\'al, \'E. (2007).
+More on unemployment and vacancy fluctuations.
+\emph{Review of Economic Dynamics}, 10(3), 327--347.
+\href{https://doi.org/10.1016/j.red.2007.01.004}{doi:10.1016/j.red.2007.01.004}.
+
+\bibitem{pnw13} Petrosky-Nadeau, N., and Wasmer, E. (2013).
+The cyclical volatility of labor markets under frictional financial markets.
+\emph{American Economic Journal: Macroeconomics}, 5(1), 193--221.
+\href{https://doi.org/10.1257/mac.5.1.193}{doi:10.1257/mac.5.1.193}.
+
+\bibitem{pnw17} Petrosky-Nadeau, N., and Wasmer, E. (2017).
+\emph{Labor, Credit, and Goods Markets: The Macroeconomics of Search and Unemployment}.
+MIT Press, Cambridge, MA.
+
+\bibitem{pnz17} Petrosky-Nadeau, N., and Zhang, L. (2017).
+Solving the Diamond--Mortensen--Pissarides model accurately.
+\emph{Quantitative Economics}, 8(2), 611--650.
+\href{https://doi.org/10.3982/QE452}{doi:10.3982/QE452}.
+
+\bibitem{pnzk} Petrosky-Nadeau, N., Zhang, L., and Kuehn, L.-A. (2018).
+Endogenous disasters.
+\emph{American Economic Review}, 108(8), 2212--2245.
+\href{https://doi.org/10.1257/aer.20130025}{doi:10.1257/aer.20130025}.
+
+\bibitem{ryan} Ryan, R. (2023).
+Responses of unemployment to productivity changes for a general matching technology.
+Preprint, \href{https://arxiv.org/abs/2307.05843}{arXiv:2307.05843}.
+
+\bibitem{shimer} Shimer, R. (2005).
+The cyclical behavior of equilibrium unemployment and vacancies.
+\emph{American Economic Review}, 95(1), 25--49.
+\href{https://doi.org/10.1257/0002828053828572}{doi:10.1257/0002828053828572}.
+
+\bibitem{slp} Stokey, N. L., and Lucas, R. E., Jr., with Prescott, E. C. (1989).
+\emph{Recursive Methods in Economic Dynamics}. Harvard University Press, Cambridge, MA.
+
+\bibitem{wang} Wang, B. (2023).
+The fundamental surplus revisited.
+\emph{Review of Economic Dynamics}, 51, 1--15.
+\href{https://doi.org/10.1016/j.red.2022.11.003}{doi:10.1016/j.red.2022.11.003}.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,21 @@
+Part A: random chains with K exact and M-hat, 4000 trials (seed 20261217)
+  chains solved: Cobb-Douglas 1201, telephone line 2799; draws rejected for M-hat: 2509
+  largest (V2/x2)/(V1/x1) - 1 over pairs x1 < x2:  4.441e-16  (Theorem 2: <= 0)
+  largest log-rise of theta minus arc bound:        -2.342e-05  (Theorem 2(1): <= 0)
+  all checks passed
+
+Part B: examples (40-digit arithmetic)
+  Proposition 1: V*(x) = beta E[eps] x/(1 - beta(1-s)E[eps]) confirmed by series; elasticity of V in x is 1
+  Proposition 2 (beta=0.95, s=0.1): x = 0.3  V/x = 0.307083  elasticity of V in x = 2.1458
+  Proposition 2 (beta=0.95, s=0.1): x = 0.5  V/x = 0.581975  elasticity of V in x = 2.40529
+  Proposition 2 (beta=0.95, s=0.1): x = 0.7  V/x = 1.00362  elasticity of V in x = 2.93667
+  Proposition 2 (beta=0.95, s=0.1): x = 0.9  V/x = 1.92149  elasticity of V in x = 4.86507
+  Proposition 3 (beta=0.96, s=0.4, phi=0.9, c=0.1, A=0.5, alpha=0.5, x=(1,2,4)):
+    V* = (0.1427615847, 0.3347615847, 0.3347615847)
+    job-finding probabilities f = (0.356904, 0.836904, 0.836904)
+    q (job filling) = (0.700469, 0.29872, 0.29872)
+    phi f at top = 0.753214  > 1 - s = 0.6 ; G(V3) = -0.051290016 < 0
+    match values J = (0.13979999, 0.14870998, 0.34870998)
+    theta2/theta1 = 5.498554196, bound (x2/x1)^(1/alpha) = 4.0, ratio = 1.374638549
+    G'(Vhat) = -0.90642713 (< 0, so M-hat fails)
+  Proposition 4: 1490 random two-state chains with K1, no wage condition; 1490 equilibria found; 0 violate V2/x2 <= V1/x1

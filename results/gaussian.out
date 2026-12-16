@@ -1,0 +1,43 @@
+Part A: Proposition 5, exact part (40 digits)
+  R(1.19) = -0.0365618159375  (first 400 terms), tail bound 1.86e-19
+  beta(1-phi) rho e^(mu+sigma^2/2) (y1-z) y1^(rho-1) at y1 = 1.19: 0.03945285077  > c/q0 = 0.03
+  v0 = -beta(1-phi)z/(1-beta(1-s)) = -4.995412844
+
+Part B: numerical solution of the economy of Proposition 5 (floating point)
+  grid 4001 points on ln y in [-7.54, 7.54], 224 iterations
+    V*(z) = -0.222458 ; entry threshold y_e = 1.23695 (ln y_e = 1.85 stationary sd above the mean)
+    elasticity of V* in y - z just above y_e: 6.065 ; > 1 on positive-entry states up to y = 1.4971
+    stationary probability of that band: 0.0317
+    y =   1.5 : V* = 0.27634, elasticity of V* in y - z = 0.9981
+    y =   2.0 : V* = 0.59971, elasticity of V* in y - z = 0.9417
+    y =   5.0 : V* = 2.34629, elasticity of V* in y - z = 0.9156
+    y =  50.0 : V* = 22.48341, elasticity of V* in y - z = 0.8793
+    largest second difference quotient of V* in y: -1.16e-04 (concavity: <= 0)
+    Theorem 4: largest [V(lam y) - v0 - lam^rho (V(y) - v0)]/(V(y) - v0) over the grid and lam in {1.01,...,10}: -2.96e-04 (<= 0)
+    (V* - v0)/y^rho: 4.55724 at y = 1, 0.74039 at y = 100, 0.62784 at y = 1887 (non-increasing, bounded below by 0.49562)
+  grid 8001 points on ln y in [-7.54, 7.54], 224 iterations
+    V*(z) = -0.222454 ; entry threshold y_e = 1.23694 (ln y_e = 1.85 stationary sd above the mean)
+    elasticity of V* in y - z just above y_e: 6.679 ; > 1 on positive-entry states up to y = 1.4971
+    stationary probability of that band: 0.0317
+    y =   1.5 : V* = 0.27634, elasticity of V* in y - z = 0.9979
+    y =   2.0 : V* = 0.59971, elasticity of V* in y - z = 0.9417
+    y =   5.0 : V* = 2.34628, elasticity of V* in y - z = 0.9156
+    y =  50.0 : V* = 22.48341, elasticity of V* in y - z = 0.8793
+    largest second difference quotient of V* in y: -5.82e-05 (concavity: <= 0)
+    Theorem 4: largest [V(lam y) - v0 - lam^rho (V(y) - v0)]/(V(y) - v0) over the grid and lam in {1.01,...,10}: -2.97e-04 (<= 0)
+    (V* - v0)/y^rho: 4.55724 at y = 1, 0.74039 at y = 100, 0.62784 at y = 1887 (non-increasing, bounded below by 0.49562)
+
+Part C: Theorem 3 with V*(z) >= 0: quarterly calibration rho=0.95, sigma=0.007, z=0.9, beta=0.988, s=0.1; telephone line A=B=1, phi=0.5, c=0.05
+  V*(z) = 0.045283 ; largest increase of V*/(y - z) between neighbouring grid points above z: -6.05e-05
+  largest second difference quotient within 8 sd of the mean: -6.22e-06 (concavity: <= 0); at the clipped grid ends: 4.42e-02 ; V* increasing: True
+
+Part D: Table 2, U~(z): fixed point of U(y) = beta E[y' - z + (1-s) min(U(y'), 0)]
+  Shimer-type quarterly  rho=0.8780 sigma=0.0165 z=0.40  (ln z = -26.6 sd)  U~(z) = 0.04680 / 0.04680 (2001 / 4001 points)
+  Quarterly, z = 0.9     rho=0.9500 sigma=0.0070 z=0.90  (ln z =  -4.7 sd)  U~(z) = 0.00442 / 0.00442 (2001 / 4001 points)
+  Monthly, z = 0.8       rho=0.9830 sigma=0.0070 z=0.80  (ln z =  -5.9 sd)  U~(z) = 0.00145 / 0.00145 (2001 / 4001 points)
+  Weekly, z = 0.95       rho=0.9895 sigma=0.0034 z=0.95  (ln z =  -2.2 sd)  U~(z) = -0.03932 / -0.03928 (2001 / 4001 points)
+
+Part E: Table 1, weekly process, telephone line A=B=1, mean of ln y = 0
+  phi=0.052 c=0.01 : V*(z)=0.11410 y_e=0.9436 (-2.47 sd) max elasticity on entry=0.953 | V*(z)=0.11410 y_e=0.9435 (-2.47 sd) max elasticity on entry=0.953
+  phi=0.500 c=0.01 : V*(z)=-0.00821 y_e=0.9547 (-1.97 sd) max elasticity on entry=1.286 | V*(z)=-0.00821 y_e=0.9547 (-1.97 sd) max elasticity on entry=1.299
+  phi=0.500 c=0.20 : V*(z)=0.15620 y_e=0.9585 (-1.80 sd) max elasticity on entry=0.594 | V*(z)=0.15620 y_e=0.9585 (-1.80 sd) max elasticity on entry=0.594
